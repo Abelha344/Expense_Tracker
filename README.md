@@ -37,7 +37,7 @@ Postgres listens on **localhost:5433** (user `expenses` / password `expenses_sec
 
 ```bash
 cd backend
-cp .env.example .env   # already configured for Docker Compose
+# create backend/.env with DATABASE_URL, JWT_SECRET, JWT_EXPIRES_IN, PORT, FRONTEND_URL
 npm install
 npx prisma migrate dev
 npm run start:dev
