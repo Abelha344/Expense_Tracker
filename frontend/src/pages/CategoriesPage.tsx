@@ -30,13 +30,13 @@ export function CategoriesPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <section className="panel p-5">
+    <div className="min-w-0 space-y-6">
+      <section className="panel p-4 sm:p-5">
         <div className="mb-4 flex items-center gap-3">
-          <span className="rounded-xl bg-brand-600/20 p-2.5 text-teal-300 ring-1 ring-brand-500/30">
+          <span className="shrink-0 rounded-xl bg-brand-600/20 p-2.5 text-teal-300 ring-1 ring-brand-500/30">
             <Tags className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2 className="panel-title">Categories</h2>
             <p className="panel-subtitle">Organize income and expense buckets</p>
           </div>
@@ -58,7 +58,7 @@ export function CategoriesPage() {
             <option value="EXPENSE">Expense</option>
             <option value="INCOME">Income</option>
           </Select>
-          <Button type="submit" disabled={createCategory.isPending}>
+          <Button type="submit" disabled={createCategory.isPending} className="w-full sm:w-auto">
             <Plus className="h-4 w-4" />
             Add
           </Button>

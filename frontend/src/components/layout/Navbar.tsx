@@ -30,13 +30,13 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-line bg-surface-2/80 px-4 backdrop-blur md:px-6">
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" className="!p-2" onClick={toggleSidebar} aria-label="Toggle sidebar">
+    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-line bg-surface-2/80 px-3 backdrop-blur sm:h-16 sm:px-4 md:px-6">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <Button variant="ghost" className="!p-2 shrink-0" onClick={toggleSidebar} aria-label="Toggle sidebar">
           <Menu className="h-5 w-5" />
         </Button>
-        <div>
-          <h1 className="font-display text-lg font-semibold text-ink md:text-xl">
+        <div className="min-w-0">
+          <h1 className="truncate font-display text-base font-semibold text-ink sm:text-lg md:text-xl">
             Overview
           </h1>
           <p className="hidden text-xs text-muted sm:block">
@@ -45,7 +45,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
         <Button onClick={() => setAddTransactionOpen(true)} className="hidden sm:inline-flex">
           <Plus className="h-4 w-4" />
           Add Transaction

@@ -47,13 +47,13 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <div className="panel w-full max-w-md p-8">
-        <div className="mb-8 text-center">
+    <div className="flex min-h-dvh items-center justify-center px-4 py-6 sm:p-4">
+      <div className="panel w-full max-w-md p-5 sm:p-8">
+        <div className="mb-6 text-center sm:mb-8">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-sky-500 text-slate-950 shadow-lg shadow-teal-900/40">
             <Wallet className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-3xl font-semibold text-ink">
+          <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
             Create account
           </h1>
           <p className="mt-2 text-sm text-muted">

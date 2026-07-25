@@ -41,17 +41,17 @@ export function TransactionsTable({ limit, showFilters = true }: Props) {
   const rows = typeof limit === 'number' ? transactions.slice(0, limit) : transactions;
 
   return (
-    <section className="panel overflow-hidden">
-      <div className="flex flex-col gap-4 border-b border-line p-5 md:flex-row md:items-center md:justify-between">
-        <div>
+    <section className="panel min-w-0 overflow-hidden">
+      <div className="flex flex-col gap-4 border-b border-line p-4 sm:p-5 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0">
           <h2 className="panel-title">
             {limit ? 'Recent Transactions' : 'All Transactions'}
           </h2>
           <p className="panel-subtitle">Search, filter, and manage your entries</p>
         </div>
         {showFilters && (
-          <div className="grid w-full gap-2 sm:grid-cols-3 md:max-w-2xl">
-            <div className="relative">
+          <div className="grid w-full min-w-0 gap-2 sm:grid-cols-3 md:max-w-2xl">
+            <div className="relative min-w-0">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <Input
                 className="pl-9"
@@ -85,29 +85,29 @@ export function TransactionsTable({ limit, showFilters = true }: Props) {
         )}
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
+      <div className="-mx-0 overflow-x-auto overscroll-x-contain">
+        <table className="w-full min-w-[36rem] text-left text-sm">
           <thead className="bg-surface-2 text-xs uppercase tracking-wide text-muted">
             <tr>
-              <th className="px-5 py-3 font-medium">Title</th>
-              <th className="px-5 py-3 font-medium">Category</th>
-              <th className="px-5 py-3 font-medium">Date</th>
-              <th className="px-5 py-3 font-medium">Type</th>
-              <th className="px-5 py-3 font-medium text-right">Amount</th>
-              <th className="px-5 py-3 font-medium text-right">Actions</th>
+              <th className="px-3 py-3 font-medium sm:px-5">Title</th>
+              <th className="px-3 py-3 font-medium sm:px-5">Category</th>
+              <th className="px-3 py-3 font-medium sm:px-5">Date</th>
+              <th className="px-3 py-3 font-medium sm:px-5">Type</th>
+              <th className="px-3 py-3 font-medium text-right sm:px-5">Amount</th>
+              <th className="px-3 py-3 font-medium text-right sm:px-5">Actions</th>
             </tr>
           </thead>
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-muted">
+                <td colSpan={6} className="px-3 py-10 text-center text-muted sm:px-5">
                   Loading transactions…
                 </td>
               </tr>
             )}
             {!isLoading && rows.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-muted">
+                <td colSpan={6} className="px-3 py-10 text-center text-muted sm:px-5">
                   No transactions found
                 </td>
               </tr>
@@ -117,12 +117,16 @@ export function TransactionsTable({ limit, showFilters = true }: Props) {
                 key={tx.id}
                 className="border-t border-line transition hover:bg-panel-2/80"
               >
-                <td className="px-5 py-3.5 font-medium text-ink">{tx.title}</td>
-                <td className="px-5 py-3.5 text-ink-soft">
+                <td className="max-w-[10rem] truncate px-3 py-3.5 font-medium text-ink sm:max-w-none sm:px-5">
+                  {tx.title}
+                </td>
+                <td className="px-3 py-3.5 text-ink-soft sm:px-5">
                   {tx.category?.name ?? '—'}
                 </td>
-                <td className="px-5 py-3.5 text-ink-soft">{formatDate(tx.date)}</td>
-                <td className="px-5 py-3.5">
+                <td className="whitespace-nowrap px-3 py-3.5 text-ink-soft sm:px-5">
+                  {formatDate(tx.date)}
+                </td>
+                <td className="px-3 py-3.5 sm:px-5">
                   <span
                     className={
                       tx.type === 'INCOME'
@@ -134,14 +138,14 @@ export function TransactionsTable({ limit, showFilters = true }: Props) {
                   </span>
                 </td>
                 <td
-                  className={`px-5 py-3.5 text-right font-semibold ${
+                  className={`whitespace-nowrap px-3 py-3.5 text-right font-semibold sm:px-5 ${
                     tx.type === 'INCOME' ? 'text-emerald-300' : 'text-rose-300'
                   }`}
                 >
                   {tx.type === 'INCOME' ? '+' : '-'}
                   {formatCurrency(tx.amount)}
                 </td>
-                <td className="px-5 py-3.5 text-right">
+                <td className="px-3 py-3.5 text-right sm:px-5">
                   <Button
                     variant="ghost"
                     className="!p-2 text-rose-300 hover:bg-rose-500/10"

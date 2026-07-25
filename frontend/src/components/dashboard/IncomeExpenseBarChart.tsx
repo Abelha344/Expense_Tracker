@@ -35,10 +35,10 @@ export function IncomeExpenseBarChart({ summary }: Props) {
     income > 0 ? Math.round(((income - expenses) / income) * 100) : 0;
 
   return (
-    <section className="panel p-5">
+    <section className="panel min-w-0 overflow-hidden p-4 sm:p-5">
       <div className="panel-header">
         <h2 className="panel-title">Income vs Expenses</h2>
-        <p className="panel-subtitle">
+        <p className="panel-subtitle break-words">
           Savings rate:{' '}
           <span className={savingsRate >= 20 ? 'text-emerald-300' : 'text-amber-300'}>
             {savingsRate}%
@@ -50,15 +50,16 @@ export function IncomeExpenseBarChart({ summary }: Props) {
               : ' — add income to measure'}
         </p>
       </div>
-      <div className="h-72">
+      <div className="h-60 min-w-0 sm:h-72">
         {!summary || (income === 0 && expenses === 0) ? (
           <div className="chart-empty">Add transactions to see this insight</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} barCategoryGap="28%">
+            <BarChart data={chartData} barCategoryGap="28%" margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#243044" vertical={false} />
               <XAxis dataKey="name" tick={tickStyle} axisLine={false} tickLine={false} />
               <YAxis
+                width={44}
                 tick={tickStyle}
                 axisLine={false}
                 tickLine={false}

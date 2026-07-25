@@ -23,16 +23,16 @@ export function CategoryPieChart({ data, focusType = 'EXPENSE' }: Props) {
   const title = type === 'INCOME' ? 'Income Mix' : 'Expense Mix';
 
   return (
-    <section className="panel p-5">
+    <section className="panel min-w-0 overflow-hidden p-4 sm:p-5">
       <div className="panel-header">
         <h2 className="panel-title">{title}</h2>
-        <p className="panel-subtitle">
+        <p className="panel-subtitle break-words">
           {top
             ? `Largest share: ${top.name} (${total ? Math.round((top.value / total) * 100) : 0}%)`
             : `Distribution by ${type === 'INCOME' ? 'income' : 'expense'} category`}
         </p>
       </div>
-      <div className="h-72">
+      <div className="h-60 min-w-0 overflow-hidden sm:h-72">
         {slices.length === 0 ? (
           <div className="chart-empty">No {type.toLowerCase()} data for this period</div>
         ) : (
@@ -44,13 +44,10 @@ export function CategoryPieChart({ data, focusType = 'EXPENSE' }: Props) {
                 nameKey="name"
                 cx="50%"
                 cy="45%"
-                outerRadius={95}
+                outerRadius="55%"
                 innerRadius={0}
                 paddingAngle={2}
-                label={({ name, percent }) =>
-                  `${name} ${((percent ?? 0) * 100).toFixed(0)}%`
-                }
-                labelLine={{ stroke: '#64748b' }}
+                labelLine={false}
               >
                 {slices.map((item, index) => (
                   <Cell

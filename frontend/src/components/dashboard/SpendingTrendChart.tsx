@@ -23,17 +23,17 @@ export function SpendingTrendChart({ data }: Props) {
   }));
 
   return (
-    <section className="panel p-5">
+    <section className="panel min-w-0 overflow-hidden p-4 sm:p-5">
       <div className="panel-header">
         <h2 className="panel-title">Cash Flow Trend</h2>
         <p className="panel-subtitle">Daily income vs expenses over the period</p>
       </div>
-      <div className="h-72">
+      <div className="h-60 min-w-0 sm:h-72">
         {chartData.length === 0 ? (
           <div className="chart-empty">No data for the selected period</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={chartData}>
+            <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#34d399" stopOpacity={0.45} />
@@ -50,8 +50,10 @@ export function SpendingTrendChart({ data }: Props) {
                 tick={tickStyle}
                 axisLine={false}
                 tickLine={false}
+                interval="preserveStartEnd"
               />
               <YAxis
+                width={44}
                 tick={tickStyle}
                 axisLine={false}
                 tickLine={false}

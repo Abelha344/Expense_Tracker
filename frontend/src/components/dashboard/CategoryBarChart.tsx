@@ -34,7 +34,7 @@ export function CategoryBarChart({ data, focusType = 'EXPENSE' }: Props) {
     .slice(0, 8);
 
   return (
-    <section className="panel p-5">
+    <section className="panel min-w-0 overflow-hidden p-4 sm:p-5">
       <div className="panel-header">
         <h2 className="panel-title">
           Top {type === 'INCOME' ? 'Income' : 'Spending'} Categories
@@ -43,7 +43,7 @@ export function CategoryBarChart({ data, focusType = 'EXPENSE' }: Props) {
           Ranked by total for the selected period
         </p>
       </div>
-      <div className="h-72">
+      <div className="h-60 min-w-0 sm:h-72">
         {chartData.length === 0 ? (
           <div className="chart-empty">No {type.toLowerCase()} data for this period</div>
         ) : (
@@ -58,6 +58,7 @@ export function CategoryBarChart({ data, focusType = 'EXPENSE' }: Props) {
                 interval={0}
               />
               <YAxis
+                width={44}
                 tick={tickStyle}
                 axisLine={false}
                 tickLine={false}

@@ -38,29 +38,29 @@ export function DateFilterBar() {
         : getPeriodLabel(datePreset);
 
   return (
-    <section className="panel p-4 md:p-5">
+    <section className="panel p-3 sm:p-4 md:p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="rounded-xl bg-brand-600/20 p-2.5 text-teal-300 ring-1 ring-brand-500/30">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="shrink-0 rounded-xl bg-brand-600/20 p-2.5 text-teal-300 ring-1 ring-brand-500/30">
             <CalendarRange className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-base font-semibold text-ink md:text-lg">
               Period & type filter
             </h2>
-            <p className="text-sm text-muted">{rangeLabel}</p>
+            <p className="break-words text-sm text-muted">{rangeLabel}</p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {presets.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => setDatePreset(preset.id)}
                 className={cn(
-                  'rounded-lg px-3 py-1.5 text-sm font-medium transition ring-1',
+                  'rounded-lg px-2.5 py-1.5 text-xs font-medium transition ring-1 sm:px-3 sm:text-sm',
                   datePreset === preset.id
                     ? 'bg-brand-600/25 text-teal-200 ring-brand-500/50'
                     : 'bg-panel-2 text-ink-soft ring-line hover:bg-surface-2 hover:text-ink',
@@ -71,14 +71,14 @@ export function DateFilterBar() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {typeOptions.map((option) => (
               <button
                 key={option.label}
                 type="button"
                 onClick={() => setTypeFilter(option.id)}
                 className={cn(
-                  'rounded-lg px-3 py-1.5 text-sm font-medium transition ring-1',
+                  'rounded-lg px-2.5 py-1.5 text-xs font-medium transition ring-1 sm:px-3 sm:text-sm',
                   typeFilter === option.id
                     ? option.id === 'INCOME'
                       ? 'bg-emerald-500/20 text-emerald-200 ring-emerald-400/40'

@@ -44,25 +44,25 @@ export function KpiCard({
   return (
     <article
       className={cn(
-        'rounded-2xl border bg-gradient-to-br p-5 shadow-lg shadow-black/25 transition duration-300 hover:-translate-y-1 hover:shadow-xl',
+        'min-w-0 rounded-2xl border bg-gradient-to-br p-4 shadow-lg shadow-black/25 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-5',
         'animate-[riseIn_0.45s_ease]',
         style.card,
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-sm font-medium text-ink-soft">{title}</p>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-ink-soft">{title}</p>
           <p
             className={cn(
-              'mt-2 font-display text-2xl font-semibold tracking-tight',
+              'mt-2 break-words font-display text-xl font-semibold tracking-tight sm:text-2xl',
               style.value,
             )}
           >
             {formatCurrency(value)}
           </p>
-          {subtitle && <p className="mt-1 text-xs text-muted">{subtitle}</p>}
+          {subtitle && <p className="mt-1 truncate text-xs text-muted">{subtitle}</p>}
         </div>
-        <span className={cn('rounded-xl p-2.5', style.icon)}>
+        <span className={cn('shrink-0 rounded-xl p-2.5', style.icon)}>
           <Icon className="h-5 w-5" />
         </span>
       </div>

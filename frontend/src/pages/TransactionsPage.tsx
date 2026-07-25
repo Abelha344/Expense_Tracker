@@ -3,7 +3,7 @@ import { TransactionsTable } from '../components/transactions/TransactionsTable'
 
 export function TransactionsPage() {
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <DateFilterBar />
       <TransactionsTable />
     </div>

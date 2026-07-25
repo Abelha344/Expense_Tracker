@@ -38,7 +38,9 @@ const monthStart = toDateInputValue(getMonthRange().startDate);
 const monthRange = getMonthRange();
 
 export const useUiStore = create<UiState>((set) => ({
-  sidebarOpen: true,
+  // Closed by default so mobile does not open the drawer on first paint.
+  // Desktop (lg+) always shows the sidebar via CSS (`lg:translate-x-0`).
+  sidebarOpen: false,
   addTransactionOpen: false,
   search: '',
   typeFilter: '',

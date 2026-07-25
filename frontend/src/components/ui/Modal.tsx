@@ -17,7 +17,7 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <button
         type="button"
         aria-label="Close modal backdrop"
@@ -27,11 +27,11 @@ export function Modal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative z-10 w-full max-w-lg animate-[fadeIn_0.2s_ease] rounded-2xl border border-line bg-panel p-6 shadow-2xl shadow-black/50"
+        className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-line bg-panel p-4 shadow-2xl shadow-black/50 animate-[fadeIn_0.2s_ease] sm:rounded-2xl sm:p-6"
       >
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
-          <Button variant="ghost" className="!p-2" onClick={onClose} aria-label="Close">
+        <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5 sm:gap-4">
+          <h2 className="min-w-0 font-display text-lg font-semibold text-ink sm:text-xl">{title}</h2>
+          <Button variant="ghost" className="!p-2 shrink-0" onClick={onClose} aria-label="Close">
             <X className="h-4 w-4" />
           </Button>
         </div>

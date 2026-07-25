@@ -51,7 +51,7 @@ export function InsightsPanel({ summary }: Props) {
   ];
 
   return (
-    <section className="panel p-5">
+    <section className="panel p-4 sm:p-5">
       <div className="panel-header">
         <h2 className="panel-title">Key Insights</h2>
         <p className="panel-subtitle">Quick signals from this period’s activity</p>
@@ -62,12 +62,12 @@ export function InsightsPanel({ summary }: Props) {
             key={title}
             className="flex gap-3 rounded-xl border border-line bg-panel-2/80 p-3.5"
           >
-            <span className={`mt-0.5 rounded-lg bg-surface-2 p-2 ${tone}`}>
+            <span className={`mt-0.5 shrink-0 rounded-lg bg-surface-2 p-2 ${tone}`}>
               <Icon className="h-4 w-4" />
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold text-ink">{title}</p>
-              <p className="mt-0.5 text-sm text-ink-soft">{body}</p>
+              <p className="mt-0.5 break-words text-sm text-ink-soft">{body}</p>
             </div>
           </li>
         ))}
